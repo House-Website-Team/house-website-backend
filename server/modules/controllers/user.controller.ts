@@ -2,8 +2,15 @@ import bcrypt from "bcryptjs";
 
 import { userRepo } from "../../database/database";
 import { Users } from "../../database/entitites/user.entity";
+import { Repository } from "typeorm";
 
 export class UserController {
+  repo: Repository<Users>;
+
+  constructor(repo: Repository<Users>) {
+    this.repo = repo;
+  }
+
   getUserParam = async (userId: number) => {
     try {
       const users = await userRepo.findBy({ id: userId });
@@ -22,10 +29,10 @@ export class UserController {
         user: userInfo,
       };
     } catch (e) {
-      console.error(
-        "Произошла ошибка при получении конкретного пользователя",
-        e,
-      );
+      // console.error(
+      //   "Произошла ошибка при получении конкретного пользователя",
+      //   e,
+      // );
 
       return {
         status: false,
@@ -52,10 +59,10 @@ export class UserController {
         user: userInfo,
       };
     } catch (e) {
-      console.error(
-        "Произошла ошибка при получении конкретного пользователя",
-        e,
-      );
+      // console.error(
+      //   "Произошла ошибка при получении конкретного пользователя",
+      //   e,
+      // );
 
       return {
         status: false,
@@ -82,7 +89,7 @@ export class UserController {
         users: usersInfo,
       };
     } catch (e) {
-      console.error("Произошла ошибка при получении всех пользователей", e);
+      // console.error("Произошла ошибка при получении всех пользователей", e);
 
       return {
         status: false,
@@ -110,7 +117,7 @@ export class UserController {
         message: "Пользователь успешно добавлен!",
       };
     } catch (e) {
-      console.error("Произошла ошибка создания пользователя!", e);
+      // console.error("Произошла ошибка создания пользователя!", e);
 
       return {
         status: false,
@@ -137,7 +144,7 @@ export class UserController {
         message: "Пользователь успешно удален!",
       };
     } catch (e) {
-      console.error("Произошла ошибка при удалении пользователя!", e);
+      // console.error("Произошла ошибка при удалении пользователя!", e);
 
       return {
         status: false,
@@ -164,7 +171,7 @@ export class UserController {
         message: "Пользователь успешно удален!",
       };
     } catch (e) {
-      console.error("Произошла ошибка при удалении пользователя!", e);
+      // console.error("Произошла ошибка при удалении пользователя!", e);
 
       return {
         status: false,
@@ -198,10 +205,10 @@ export class UserController {
         message: `Поле ${whatPatch} в id ${userId} успешно измененно!`,
       };
     } catch (e) {
-      console.error(
-        "Произошла ошибка при изменении параметра пользователя!",
-        e,
-      );
+      // console.error(
+      //   "Произошла ошибка при изменении параметра пользователя!",
+      //   e,
+      // );
 
       return {
         status: false,

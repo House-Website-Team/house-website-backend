@@ -1,9 +1,8 @@
 import { UserController } from "./user.controller";
+import { userRepo } from "../../database/database";
 import jwt from "jsonwebtoken";
 
-const user = new UserController();
-
-const generateAccessToken = (name: string) => {
+export const generateAccessToken = (name: string) => {
   const payload = {
     name,
   };
@@ -14,17 +13,33 @@ const generateAccessToken = (name: string) => {
 };
 
 export class AuthController {
-  reg = (name: string, password: string, email: string) => {
+  userController: UserController;
+
+  constructor(userController: UserController = new UserController(userRepo)) {
+    this.userController = userController;
+  }
+
+  reg = async (name: string, password: string, email: string) => {
     try {
+      const user = await this.userController.createUser(name, password, email);
       const token = generateAccessToken(name);
 
-      user.createUser(name, password, email);
+      if (!user) {
+        return {
+          status: false,
+          message: "Пользователь с таким именем уже существует!",
+        };
+      }
+
+      // console.log("Пользователь успешно зарегистрирован!", user);
 
       return {
+        status: true,
+        message: "Пользователь успешно зарегистрирован!",
         token: token,
       };
     } catch (e) {
-      console.error("Произошла ошибка при регистрации пользователя!", e);
+      // console.error("Произошла ошибка при регистрации пользователя!", e);
 
       return {
         status: false,

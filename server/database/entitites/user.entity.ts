@@ -5,12 +5,22 @@ export class Users {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column()
+  @Column({
+    type: "varchar",
+    nullable: false,
+  })
   name!: string;
 
-  @Column()
+  @Column({
+    type: "varchar",
+    nullable: false,
+  })
   password!: string;
 
-  @Column({ unique: true })
+  @Column({
+    type: "varchar",
+    unique: true,
+    nullable: false,
+  })
   email!: string;
 }

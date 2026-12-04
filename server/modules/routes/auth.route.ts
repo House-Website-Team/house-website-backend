@@ -5,9 +5,13 @@ import { Request, Response } from "express";
 const router = Router();
 const authController = new AuthController();
 
-export const authRouter = router.post("/reg", (req: Request, res: Response) => {
-  const { name, password, email } = req.body;
-  const result = authController.reg(name, password, email);
+export const authRouter = router.post(
+  "/reg",
+  async (req: Request, res: Response) => {
+    const { name, password, email } = req.body;
 
-  res.json(result);
-});
+    const fetchResult = await authController.reg(name, password, email);
+
+    res.json(fetchResult);
+  },
+);
