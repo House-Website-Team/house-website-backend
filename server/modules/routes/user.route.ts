@@ -101,7 +101,7 @@ export const userRouter = router
   )
 
   .delete("/user/:id", async (req: Request, res: Response) => {
-    const result = await userController.deleteUserParams(Number(req.params.id));
+    const result = await userController.deleteUserParam(Number(req.params.id));
 
     if (!result.status) {
       return res.status(404).json({
