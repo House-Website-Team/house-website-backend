@@ -13,7 +13,7 @@ export class UserController {
 
   getUserParam = async (userId: number) => {
     try {
-      const users = await userRepo.findBy({ id: userId });
+      const users = await this.repo.findBy({ id: userId });
 
       if (users.length == 0) {
         return {
@@ -37,13 +37,14 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при получении конкретного пользователя",
+        error: e,
       };
     }
   };
 
   getUserQuery = async (userId: number) => {
     try {
-      const users = await userRepo.findBy({ id: userId });
+      const users = await this.repo.findBy({ id: userId });
 
       if (users.length == 0) {
         return {
@@ -67,13 +68,14 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при получении конкретного пользователя",
+        error: e,
       };
     }
   };
 
   getUsers = async () => {
     try {
-      const usersInfo = await userRepo.find({
+      const usersInfo = await this.repo.find({
         select: { name: true, email: true },
       });
 
@@ -94,6 +96,7 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при получении всех пользователей",
+        error: e,
       };
     }
   };
@@ -110,7 +113,7 @@ export class UserController {
       user.password = String(hashPassword);
       user.email = email;
 
-      await userRepo.save(user);
+      await this.repo.save(user);
 
       return {
         status: true,
@@ -122,13 +125,14 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при получении всех пользователей",
+        error: e,
       };
     }
   };
 
-  deleteUserParams = async (userId: number) => {
+  deleteUserParam = async (userId: number) => {
     try {
-      const userInfo = await userRepo.findBy({ id: userId });
+      const userInfo = await this.repo.findBy({ id: userId });
 
       if (userInfo.length == 0) {
         return {
@@ -137,7 +141,7 @@ export class UserController {
         };
       }
 
-      await userRepo.delete({ id: userId });
+      await this.repo.delete({ id: userId });
 
       return {
         status: true,
@@ -149,13 +153,14 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при удалении пользователя!",
+        error: e,
       };
     }
   };
 
   deleteUserQuery = async (userId: number) => {
     try {
-      const userInfo = await userRepo.findBy({ id: userId });
+      const userInfo = await this.repo.findBy({ id: userId });
 
       if (userInfo.length == 0) {
         return {
@@ -164,7 +169,7 @@ export class UserController {
         };
       }
 
-      await userRepo.delete({ id: userId });
+      await this.repo.delete({ id: userId });
 
       return {
         status: true,
@@ -176,13 +181,14 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при удалении пользователя!",
+        error: e,
       };
     }
   };
 
   patchUser = async (userId: number, whatPatch: string, value: string) => {
     try {
-      const userInfo = await userRepo.findBy({ id: userId });
+      const userInfo = await this.repo.findBy({ id: userId });
       const hashPassword: string = await bcrypt.hash(
         value,
         Number(process.env.PASSWORD_SALT),
@@ -195,7 +201,7 @@ export class UserController {
         };
       }
 
-      await userRepo.update(
+      await this.repo.update(
         { id: userId },
         { [whatPatch]: whatPatch == "password" ? hashPassword : value },
       );
@@ -213,6 +219,7 @@ export class UserController {
       return {
         status: false,
         message: "Произошла ошибка при изменении параметра пользователя!",
+        error: e,
       };
     }
   };

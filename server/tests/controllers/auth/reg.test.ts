@@ -12,11 +12,6 @@ describe("Тесты AuthController", () => {
   it("Тест reg", async () => {
     const result = await authController.reg("Anton", "123123", "test@mail.ru");
 
-    // expect(result).toBe({
-    //   status: true,
-    //   message: "Пользователь успешно зарегистрирован!",
-    //   token: generateAccessToken("Anton"),
-    // });
     assert.deepEqual(result, {
       status: true,
       message: "Пользователь успешно зарегистрирован!",
