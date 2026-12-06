@@ -6,7 +6,7 @@ import { Request, Response } from "express";
 import { validationResult } from "express-validator";
 
 const router = Router();
-const userController = new UserController();
+const userController = new UserController(userRepo);
 
 export const userRouter = router
   .get("/user/:id", async (req: Request, res: Response) => {
